@@ -94,7 +94,7 @@
       hint.style.display = 'block';
       btn.textContent = 'Baixando pacote\u2026';
       var a = document.createElement('a');
-      a.href = APK;
+      a.href = APK + (APK.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(); // fura cache do navegador
       a.download = 'update.apk';
       document.body.appendChild(a);
       a.click();
