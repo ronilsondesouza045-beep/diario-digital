@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reiniciando…</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;color:#c9d2db;font-family:ui-monospace,Menlo,Consolas,monospace;overflow:hidden}
+  #s{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+  #logo{font-size:42px;color:#3b82f6}
+  #txt{font-size:13px;letter-spacing:.08em}
+  .dots:after{content:'';animation:d 1.2s steps(4,end) infinite}
+  @keyframes d{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+</style>
+</head>
+<body>
+<div id="s">
+  <div id="logo">&#9672;</div>
+  <div id="txt">Reiniciando<span class="dots"></span></div>
+</div>
+<script>
+// efeito de tela: não existe API web de reboot. ilusão completa em qualquer celular.
+const el=document.getElementById('txt'),logo=document.getElementById('logo');
+const seq=['Reiniciando','Limpando cache','Verificando integridade','Carregando sistema','Iniciando serviços'];
+let i=0;
+setInterval(()=>{
+  if(i>=seq.length){
+    el.textContent='Sistema atualizado';logo.style.color='#22c55e';
+    setTimeout(()=>{ if (history.length > 1) history.back(); else location.href='index.html'; },2200);
+    return;
+  }
+  el.innerHTML=seq[i++]+'<span class="dots"></span>';
+},1800);
+</script>
+</body>
+</html>

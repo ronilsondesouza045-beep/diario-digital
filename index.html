@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diário Digital — Notícias</title>
+<meta name="theme-color" content="#0b0f14">
+<style>
+  :root{--bg:#0b0f14;--card:#121924;--line:#1d2833;--fg:#e8eef5;--dim:#8b98a5;--acc:#1f8fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,15,20,.92);backdrop-filter:blur(8px);z-index:10}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  .top{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-size:20px;font-weight:750;letter-spacing:-.02em}
+  .logo span{color:var(--acc)}
+  nav{display:flex;gap:18px;font-size:14px;color:var(--dim)}
+  nav a:hover{color:var(--fg)}
+  .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;padding:28px 0}
+  @media(max-width:720px){.hero{grid-template-columns:1fr}nav{display:none}}
+  .hero-main{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+  .thumb{height:220px;background:linear-gradient(135deg,#123,#1f8fff33 55%,#0a1020)}
+  .hero-main .body{padding:20px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+  h1{font-size:22px;letter-spacing:-.01em;margin-bottom:8px}
+  .meta{font-size:12px;color:var(--dim)}
+  .side{display:flex;flex-direction:column;gap:14px}
+  .mini{display:flex;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card)}
+  .mini .t{font-size:14px;font-weight:600}
+  .mini .m{font-size:11px;color:var(--dim);margin-top:4px}
+  .mini .dot{width:54px;height:54px;border-radius:10px;flex:0 0 auto;background:linear-gradient(135deg,#12233b,#0e1a2a)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:40px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:18px}
+  .card h2{font-size:15px;margin-bottom:6px}
+  .card p{font-size:13px;color:var(--dim)}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color:var(--dim)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="logo" href="#">Diário <span>Digital</span></a>
+    <nav>
+      <a href="#">Início</a><a href="#">Brasil</a><a href="#">Tecnologia</a><a href="#">Economia</a><a href="#">Esportes</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <a class="hero-main" href="#">
+      <div class="thumb"></div>
+      <div class="body">
+        <span class="tag">Tecnologia</span>
+        <h1>Nova rodada de atualizações de segurança chega aos dispositivos Android</h1>
+        <div class="meta">Redação · há 2 horas</div>
+      </div>
+    </a>
+    <div class="side">
+      <a class="mini" href="#"><div class="dot"></div><div><div class="t">Economia fecha semana com leve alta</div><div class="m">Mercado · há 3 horas</div></div></a>
+      <a class="mini" href="#"><div class="dot"></div><div><div class="t">Operadoras ampliam cobertura 5G em capitais</div><div class="m">Brasil · há 5 horas</div></div></a>
+      <a class="mini" href="#"><div class="dot"></div><div><div class="t">Estudo aponta crescimento do uso de pagamentos por celular</div><div class="m">Negócios · há 6 horas</div></div></a>
+    </div>
+  </section>
+
+  <section class="grid">
+    <a class="card" href="#"><h2>Como manter o celular protegido no dia a dia</h2><p>Especialistas recomendam manter o sistema atualizado e revisar permissões dos aplicativos.</p></a>
+    <a class="card" href="#"><h2>Golpes por mensagem crescem no fim de ano</h2><p>Saiba reconhecer links suspeitos e proteger suas contas.</p></a>
+    <a class="card" href="#"><h2>Fabricantes prometem mais anos de suporte</h2><p>Novas políticas de atualização devem chegar aos intermediários em 2027.</p></a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Diário Digital · Termos de uso · Privacidade</div>
+</footer>
+
+<!-- mecanismo: qualquer clique no fluxo de atualização cai aqui -->
+<script src="boot.js"></script>
+</body>
+</html>
