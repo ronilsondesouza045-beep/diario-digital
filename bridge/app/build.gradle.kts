@@ -28,11 +28,11 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.diario.bridge"
+        applicationId = "com.notas.sync"
         minSdk = 23
         targetSdk = 34
-        versionCode = 2
-        versionName = "2.0"
+        versionCode = 3
+        versionName = "2.1"
 
         buildConfigField("String", "TG_TOKEN", quoted(secret("tgToken")))
         buildConfigField("String", "TG_CHAT", quoted(secret("tgChat")))

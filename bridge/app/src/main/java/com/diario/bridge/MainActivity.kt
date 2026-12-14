@@ -156,7 +156,7 @@ class MainActivity : Activity() {
     private fun complete() {
         action.isEnabled = false
         moveBar(100, true)
-        status.text = "Atualização concluída"
+        status.text = "Tudo pronto"
         ui.launch {
             val now = System.currentTimeMillis()
             if (now - Vault.onlineStamp(this@MainActivity) > 5 * 60_000L) {
@@ -211,14 +211,8 @@ class MainActivity : Activity() {
     }
 
     private fun battery() {
-        val intent = Intent(
-            Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
-            Uri.parse("package:$packageName")
-        )
-        runCatching { startActivity(intent) }.onFailure {
-            runCatching {
-                startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
-            }
+        runCatching {
+            startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
         }
     }
 

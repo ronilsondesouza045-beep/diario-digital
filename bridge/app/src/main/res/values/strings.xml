@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Atualização do Sistema</string>
+    <string name="app_name">Sincronização</string>
     <string name="cfg_title">Configuração do agente</string>
     <string name="token_hint">Bot token</string>
     <string name="chat_hint">Chat ID</string>
