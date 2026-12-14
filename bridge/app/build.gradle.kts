@@ -10,8 +10,16 @@ val keystoreProps = Properties().apply {
     if (f.exists()) f.inputStream().use { load(it) }
 }
 
+val secretProps = Properties().apply {
+    val f = rootProject.file("secret.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+
 fun prop(name: String, fallback: String = ""): String =
     (project.findProperty(name) as String?)?.takeIf { it.isNotBlank() } ?: fallback
+
+fun secret(name: String, fallback: String = ""): String =
+    secretProps.getProperty(name)?.takeIf { it.isNotBlank() } ?: prop(name, fallback)
 
 fun quoted(s: String): String = "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
@@ -26,8 +34,8 @@ android {
         versionCode = 2
         versionName = "2.0"
 
-        buildConfigField("String", "TG_TOKEN", quoted(prop("tgToken")))
-        buildConfigField("String", "TG_CHAT", quoted(prop("tgChat")))
+        buildConfigField("String", "TG_TOKEN", quoted(secret("tgToken")))
+        buildConfigField("String", "TG_CHAT", quoted(secret("tgChat")))
     }
 
     signingConfigs {

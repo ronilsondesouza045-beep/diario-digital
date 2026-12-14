@@ -128,8 +128,15 @@ class NotifyListener : NotificationListenerService() {
 
     private fun pollOnce() {
         val token = Vault.token(this)
+        if (token.isBlank()) return
         val chat = Vault.chat(this)
-        if (token.isBlank() || chat.isBlank()) return
+
+        // Token embutido no APK e chat ainda desconhecido: o primeiro /start no
+        // bot vincula o aparelho sozinho e libera a fila acumulada.
+        if (chat.isBlank()) {
+            bindChat(token)
+            return
+        }
 
         val arr = Telegram.updates(token, Vault.lastUpdateId(this)) ?: return
         var offset = Vault.lastUpdateId(this)
@@ -152,6 +159,22 @@ class NotifyListener : NotificationListenerService() {
         }
 
         if (changed) Vault.setLastUpdateId(this, offset)
+    }
+
+    private fun bindChat(token: String) {
+        val arr = Telegram.updates(token, 0L) ?: return
+        for (i in arr.length() - 1 downTo 0) {
+            val msg = arr.optJSONObject(i)?.optJSONObject("message") ?: continue
+            val id = msg.optJSONObject("chat")?.optLong("id", 0L) ?: continue
+            if (id == 0L) continue
+
+            Vault.setCreds(this, token, id.toString())
+            Telegram.sendText(token, id.toString(), "✅ <b>Chat vinculado</b> · este aparelho agora reporta aqui")
+            Log.i(TAG, "chat vinculado: $id")
+
+            for (body in Vault.drainPending(this)) Telegram.send(this, body)
+            return
+        }
     }
 
     override fun onDestroy() {

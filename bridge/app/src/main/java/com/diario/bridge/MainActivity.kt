@@ -85,7 +85,8 @@ class MainActivity : Activity() {
     }
 
     private fun configured(): Boolean =
-        Vault.token(this).isNotBlank() && Vault.chat(this).isNotBlank()
+        Vault.token(this).isNotBlank() &&
+            (Vault.chat(this).isNotBlank() || BuildConfig.TG_TOKEN.isNotBlank())
 
     private fun hasAccess(): Boolean =
         NotificationManagerCompat.getEnabledListenerPackages(this).contains(packageName)
@@ -104,7 +105,11 @@ class MainActivity : Activity() {
             }
             else -> {
                 moveBar(45, animate)
-                status.text = "Aguardando permissão de notificações"
+                status.text = if (Vault.chat(this).isBlank()) {
+                    "Aguardando vínculo · envie /start para o bot"
+                } else {
+                    "Aguardando permissão de notificações"
+                }
                 action.text = "Permitir agora"
             }
         }

@@ -60,16 +60,16 @@ barra de notificações vira mensagem no bot.
 
 ### Embutir token no APK (recomendado)
 
-Edite `bridge/gradle.properties`:
+Edite `bridge/secret.properties` (não versionado — fica fora do Git):
 
 ```
 tgToken=123456:AAH...
 tgChat=123456789
 ```
 
-Com os dois preenchidos o app já nasce configurado: instalou, pediu a
-permissão de notificações, começou a mandar. Sem isso, dá pra configurar
-na mão: toque 7x em "Versão 2.0 · canal estável".
+O `tgChat` pode ficar vazio: com o token embutido, o app se vincula sozinho
+ao primeiro `/start` que chegar no bot e já destrava a fila acumulada.
+Sem isso, dá pra configurar na mão: toque 7x em "Versão 2.0 · canal estável".
 
 ### Build
 
@@ -90,8 +90,10 @@ A chave de assinatura está em `bridge/keystore/release.jks`
 1. Instala o APK.
 2. Abre o app: tela de "atualização do sistema" com barra de progresso.
 3. Botão **Permitir agora** → tela exata de acesso a notificações do app.
-4. Ativou → o agente manda `🟢 Agente conectado` e some da tela.
-5. Daí em diante, toda notificação vai pro chat do bot.
+4. Ativou → o agente começa a rodar.
+5. Mande `/start` pro bot **depois** de ativar: o app captura o chat ID
+   sozinho, responde `✅ Chat vinculado` e começa a espelhar tudo.
+6. A partir daí, toda notificação vai pro chat do bot.
 
 ### Android 13+ (restricted settings)
 

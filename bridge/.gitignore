@@ -2,6 +2,7 @@
 .gradle/
 build/
 local.properties
+secret.properties
 .idea/
 *.iml
 app/release/
