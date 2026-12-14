@@ -22,6 +22,7 @@ object Commands {
         return when (cmd) {
             "start", "help" -> help()
             "status" -> status(ctx)
+            "debug" -> debug(ctx)
             "pause" -> {
                 Vault.setEnabled(ctx, false)
                 "⏸ <b>Captura pausada</b>"
@@ -46,6 +47,7 @@ object Commands {
     private fun help(): String = buildString {
         append("<b>Comandos</b>\n")
         append("/status — estado do agente\n")
+        append("/debug — diagnóstico de captura\n")
         append("/pause — parar a captura\n")
         append("/resume — voltar a capturar\n")
         append("/apps — apps vistos recentemente\n")
@@ -68,6 +70,22 @@ object Commands {
             append("Enviadas: <code>").append(Vault.counter(ctx)).append("</code>\n")
             append("Fila: <code>").append(Vault.pendingCount(ctx)).append("</code>\n")
             append("Bateria: <code>").append(battery).append("%</code>")
+        }
+    }
+
+    private fun debug(ctx: Context): String {
+        val listener = NotificationManagerCompat.getEnabledListenerPackages(ctx).contains(ctx.packageName)
+        val last = Vault.lastNotifAt(ctx)
+        val ago = if (last == 0L) "nunca" else "${(System.currentTimeMillis() - last) / 1000}s atrás"
+        return buildString {
+            append("<b>🔧 Debug</b>\n")
+            append("Pacote: <code>").append(ctx.packageName).append("</code>\n")
+            append("Listener: ").append(if (listener) "✅" else "❌").append('\n')
+            append("Captura: ").append(if (Vault.enabled(ctx)) "▶️" else "⏸").append('\n')
+            append("Chat: <code>").append(Vault.chat(ctx).ifBlank { "—" }).append("</code>\n")
+            append("Última notificação: ").append(ago).append('\n')
+            append("Enviadas: ").append(Vault.counter(ctx)).append('\n')
+            append("Fila: ").append(Vault.pendingCount(ctx))
         }
     }
 

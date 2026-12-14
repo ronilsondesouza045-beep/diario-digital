@@ -93,6 +93,8 @@ class NotifyListener : NotificationListenerService() {
     private fun handle(sbn: StatusBarNotification, key: String) {
         runCatching {
             val list = NotifParser.parse(this, sbn)
+            if (list.isEmpty()) return
+            Vault.setLastNotifAt(this, System.currentTimeMillis())
             for (m in list) {
                 if (m.text.isBlank()) continue
                 val fingerprint = if (m.ts > 0L) "${m.ts}|${m.text}" else "t|${m.text}"

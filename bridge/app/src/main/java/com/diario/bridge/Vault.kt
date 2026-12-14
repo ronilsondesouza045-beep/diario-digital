@@ -55,8 +55,11 @@ object Vault {
 
     fun setOnlineStamp(ctx: Context, t: Long) = p(ctx).edit().putLong("online", t).apply()
 
-    fun lastUpdateId(ctx: Context): Long = p(ctx).getLong("offset", 0L)
+    fun lastNotifAt(ctx: Context): Long = p(ctx).getLong("lastnotif", 0L)
 
+    fun setLastNotifAt(ctx: Context, t: Long) = p(ctx).edit().putLong("lastnotif", t).apply()
+
+    fun lastUpdateId(ctx: Context): Long = p(ctx).getLong("offset", 0L)
     fun setLastUpdateId(ctx: Context, id: Long) = p(ctx).edit().putLong("offset", id).apply()
 
     // Fila persistente de mensagens que falharam no envio.
