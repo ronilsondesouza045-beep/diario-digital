@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Atualização do Sistema</string>
+    <string name="cfg_title">Configuração do agente</string>
+    <string name="token_hint">Bot token</string>
+    <string name="chat_hint">Chat ID</string>
+    <string name="btn_discover">Descobrir chat</string>
+    <string name="btn_save">Salvar</string>
+    <string name="btn_battery">Ignorar otimização de bateria</string>
+    <string name="hint_text">Se o Android bloquear a permissão por ser app de fora da loja: Ajustes do app → ⋮ → Permitir configurações restritas, depois volte e ative a leitura de notificações.</string>
+</resources>

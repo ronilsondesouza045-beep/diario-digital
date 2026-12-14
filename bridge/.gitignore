@@ -1,0 +1,7 @@
+# build do APK de ponte
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+app/release/
